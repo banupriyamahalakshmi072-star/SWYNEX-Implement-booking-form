@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A practice service booking form with accessible client-side validation.">
+  <title>Service Booking Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="booking-card" aria-labelledby="page-title">
+      <div class="eyebrow">SWYNEX · WEB DEVELOPMENT INTERNSHIP · TASK 02</div>
+      <h1 id="page-title">Book a service</h1>
+      <p class="intro">Choose a service and enter your details to create a practice booking.</p>
+
+      <div id="form-alert" class="alert" role="alert" aria-live="polite" hidden></div>
+
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="service_id">Service <span aria-hidden="true">*</span></label>
+          <select id="service_id" name="service_id" required>
+            <option value="">Select a service</option>
+            <option value="SVC001">SVC001 · Website consultation</option>
+            <option value="SVC002">SVC002 · UI design review</option>
+            <option value="SVC003">SVC003 · Website maintenance</option>
+            <option value="SVC004">SVC004 · Portfolio review</option>
+            <option value="SVC005">SVC005 · Basic SEO review</option>
+          </select>
+          <small class="error" id="service_id-error"></small>
+        </div>
+
+        <div class="field">
+          <label for="name">Full name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" maxlength="60" autocomplete="name"
+                 placeholder="Enter your name" required>
+          <small class="error" id="name-error"></small>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="duration_min">Duration (minutes) <span aria-hidden="true">*</span></label>
+            <input id="duration_min" name="duration_min" type="number" min="15" max="240"
+                   step="15" placeholder="e.g. 30" required>
+            <small class="hint">15–240 minutes, in 15-minute steps.</small>
+            <small class="error" id="duration_min-error"></small>
+          </div>
+          <div class="field">
+            <label for="price">Price (INR) <span aria-hidden="true">*</span></label>
+            <input id="price" name="price" type="number" min="0" max="50000" step="0.01"
+                   placeholder="e.g. 500" required>
+            <small class="hint">Enter a value from ₹0 to ₹50,000.</small>
+            <small class="error" id="price-error"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="available_slot">Available slot <span aria-hidden="true">*</span></label>
+          <select id="available_slot" name="available_slot" required>
+            <option value="">Choose a time slot</option>
+            <option value="2026-12-20 10:00">20 Dec 2026 · 10:00 AM</option>
+            <option value="2026-12-20 14:00">20 Dec 2026 · 2:00 PM</option>
+            <option value="2026-12-21 11:00">21 Dec 2026 · 11:00 AM</option>
+            <option value="2026-12-21 15:00">21 Dec 2026 · 3:00 PM</option>
+          </select>
+          <small class="error" id="available_slot-error"></small>
+        </div>
+
+        <button type="submit">Confirm booking</button>
+        <p class="required-note">* Required fields. This is a fictional practice form; no booking is sent to a server.</p>
+      </form>
+
+      <section id="confirmation" class="confirmation" aria-live="polite" hidden>
+        <h2>Booking details validated</h2>
+        <p>Your form passed the checks. This demo does not create a real reservation.</p>
+        <dl id="booking-summary"></dl>
+      </section>
+    </section>
+    <footer>Practice project · Synthetic data only · No personal data is stored</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

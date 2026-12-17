@@ -1,0 +1,4 @@
+test_id,scenario,input_summary,expected_result,observed_result,evidence,status
+TC01,Normal valid booking,All fields valid,Form accepts values and displays summary,See validation-results.txt,Automated test output,PASS
+TC02,Missing input,All fields empty,Required-field errors are returned,See validation-results.txt,Automated test output,PASS
+TC03,Constraint violation,Duration 17 minutes and price -10,Invalid values are rejected,See validation-results.txt,Automated test output,PASS

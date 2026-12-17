@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: TC01: accepts a normal valid booking
+ok 1 - TC01: accepts a normal valid booking
+  ---
+  duration_ms: 2.554439
+  type: 'test'
+  ...
+# Subtest: TC02: reports required-field errors for an empty form
+ok 2 - TC02: reports required-field errors for an empty form
+  ---
+  duration_ms: 0.540414
+  type: 'test'
+  ...
+# Subtest: TC03: rejects duration outside 15-minute steps and negative price
+ok 3 - TC03: rejects duration outside 15-minute steps and negative price
+  ---
+  duration_ms: 0.659614
+  type: 'test'
+  ...
+# Subtest: rejects a service ID not in the list
+ok 4 - rejects a service ID not in the list
+  ---
+  duration_ms: 0.252831
+  type: 'test'
+  ...
+# Subtest: rejects a name containing unsupported characters
+ok 5 - rejects a name containing unsupported characters
+  ---
+  duration_ms: 0.201804
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133.390155

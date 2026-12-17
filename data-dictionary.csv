@@ -1,0 +1,6 @@
+field_name,description,data_type,unit_or_format,validation_rule
+service_id,Identifier of the selected practice service,String,Service code,Must match a listed service ID
+name,Fictional booking contact name,String,2 to 60 characters,Letters spaces apostrophes periods and hyphens only
+duration_min,Requested service duration,Integer,Minutes,15 to 240 in 15-minute steps
+price,Practice service price,Decimal,INR,0 to 50000 with up to 2 decimal places
+available_slot,Selected practice appointment slot,String,YYYY-MM-DD HH:MM,Must match a listed sample slot

@@ -1,0 +1,23 @@
+SWYNEX TASK 2 — AUTOMATED VALIDATION RESULTS
+Test command: node --test tests/validation.test.js
+Runtime used to prepare this project: Node.js built-in test runner
+
+TC01 — Normal valid booking
+Expected: No validation errors.
+Observed: No validation errors returned.
+Evidence: Automated assertion in tests/validation.test.js.
+Result: PASS
+
+TC02 — Empty/missing-input case
+Expected: Required-field errors for all five fields.
+Observed: Five required-field errors returned.
+Evidence: Automated assertion in tests/validation.test.js.
+Result: PASS
+
+TC03 — Documented constraint violation
+Expected: Duration 17 minutes and negative price are rejected with actionable messages.
+Observed: duration_min and price errors returned.
+Evidence: Automated assertion in tests/validation.test.js.
+Result: PASS
+
+Note: These are automated checks of the shared validation function. They do not represent a test against a production service or real booking system.
